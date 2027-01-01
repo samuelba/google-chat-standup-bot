@@ -3,6 +3,8 @@
 import os
 
 import google.auth.exceptions
+import requests
+from cachecontrol import CacheControl
 from flask import Flask, request, json, Response, send_from_directory
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
@@ -21,6 +23,8 @@ CHAT_ISSUER = 'chat@system.gserviceaccount.com'
 PUBLIC_CERT_URL_PREFIX = 'https://www.googleapis.com/service_accounts/v1/metadata/x509/'
 AUDIENCE = os.environ.get('AUDIENCE', '')
 
+cached_google_request = google_requests.Request(session=CacheControl(requests.Session()))
+
 
 def get_user_from_event(event) -> User:
     google_id = event['user']['name']
@@ -37,7 +41,7 @@ def is_authentication_ok() -> bool:
     if auth_header:
         auth_token = auth_header.split(' ')[1]
     try:
-        id_info = id_token.verify_token(auth_token, google_requests.Request(), AUDIENCE,
+        id_info = id_token.verify_token(auth_token, cached_google_request, AUDIENCE,
                                         certs_url=PUBLIC_CERT_URL_PREFIX + CHAT_ISSUER)
         if id_info['iss'] != CHAT_ISSUER:
             app.logger.error("Invalid issuer.")

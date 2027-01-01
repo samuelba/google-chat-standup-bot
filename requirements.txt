@@ -2,6 +2,8 @@
 #    uv pip compile --python-version 3.14 requirements.in -o requirements.txt
 blinker==1.9.0
     # via flask
+cachecontrol==0.15.0
+    # via -r requirements.in
 certifi==2026.11.20
     # via requests
 cffi==2.1.1
@@ -44,6 +46,8 @@ markupsafe==3.0.4
     #   flask
     #   jinja2
     #   werkzeug
+msgpack==1.2.4
+    # via cachecontrol
 opentelemetry-api==1.46.2
     # via google-api-core
 proto-plus==1.29.0
@@ -66,6 +70,7 @@ pyparsing==3.3.4
 requests==2.34.2
     # via
     #   -r requirements.in
+    #   cachecontrol
     #   google-api-core
 typing-extensions==4.16.0
     # via opentelemetry-api
