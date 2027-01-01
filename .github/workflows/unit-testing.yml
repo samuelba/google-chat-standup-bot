@@ -20,7 +20,7 @@ jobs:
     # Service containers to run with `test`.
     services:
       postgres:
-        image: postgres:13
+        image: postgres:18
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres

@@ -211,7 +211,7 @@ def add_question(connection, google_id: str, question: str) -> bool:
               "  FROM questions AS q " \
               "  WHERE q.team_id = %s " \
               "  ORDER BY q.question_order DESC " \
-              "  LIMIT 1" \
+              "  LIMIT 1 " \
               "ON CONFLICT DO NOTHING " \
               "RETURNING id"
         cursor.execute(sql, (question, team.id_))

@@ -222,3 +222,25 @@ def test_get_users_with_schedule(database_fixture):
     # Check that users with a started standup are not triggered again.
     assert Storage.reset_standup(google_id='abc')
     assert len(Storage.get_users_with_schedule(day='Monday', time='09:10:00')) == 0
+
+
+def test_add_question(database_fixture):
+    # Add teams.
+    _add_teams()
+    # Add users.
+    _add_users()
+
+    # Test a user without a team.
+    assert not Storage.add_question(google_id='abc', question='How are you?')
+
+    # Join team.
+    assert Storage.join_team(google_id='abc', team_name='Backend')
+
+    # Add a question.
+    assert Storage.add_question(google_id='abc', question='How are you?')
+    questions = Storage.get_questions(google_id='abc')
+    assert len(questions) == 4
+    assert questions[-1].question == 'How are you?'
+
+    # Check adding an existing question.
+    assert not Storage.add_question(google_id='abc', question='How are you?')

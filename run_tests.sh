@@ -9,7 +9,7 @@ docker run -d --rm \
   --name ${db_container_name} \
   -e POSTGRES_PASSWORD=postgres \
   -p ${db_port}:5432 \
-  postgres:13
+  postgres:18
 
 echo -e "Check PostgreSQL container"
 while ! pg_isready -h ${db_host} -p ${db_port} -t 10 -U postgres
