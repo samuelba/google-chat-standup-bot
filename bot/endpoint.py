@@ -2,6 +2,7 @@
 
 import os
 
+import google.auth.exceptions
 from flask import Flask, request, json, Response, send_from_directory
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
@@ -44,6 +45,9 @@ def is_authentication_ok() -> bool:
             return False
     except ValueError:
         app.logger.error("Invalid credentials.")
+        return False
+    except google.auth.exceptions.TransportError as e:
+        app.logger.error(f"Transport error. Error: {e}")
         return False
     return True
 
