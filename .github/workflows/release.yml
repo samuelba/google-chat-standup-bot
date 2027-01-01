@@ -1,0 +1,22 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - master
+
+permissions: {}
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # Also drops merge commits and rebased copies from the notes of the release pull request.
+      - uses: samuelba/actions/release-please@3bf4492cc31fd283e969b6f2b9d918ba518d7645 # v1.2.0
+        with:
+          # A fine-grained PAT lets CI run on the release pull request and lets the workflow open it.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          target-branch: master
