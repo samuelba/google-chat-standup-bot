@@ -9,7 +9,7 @@ fi
 echo "Running as $(id)"
 if [ "$(id -u)" -eq 0 ] && [ "$(grep -c "$CRON_CMD" "$CRONFILE")" -eq 0 ]; then
   echo "Initializing..."
-  cron_time=${CRON_TIME:1:${#CRON_TIME}-2}
+  cron_time=${CRON_TIME//\"/}
   echo "$cron_time $CRON_CMD >> ${log_file} 2>&1" | crontab -
 fi
 
