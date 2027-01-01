@@ -133,7 +133,7 @@ def enable_schedule(event, user: User) -> Any:
 def remove_question(event, user: User) -> Any:
     question_id = int(event['action']['parameters'][0]['value'])
     question = event['action']['parameters'][1]['value']
-    if Storage.remove_question(question_id=question_id):
+    if Storage.remove_question(google_id=user.google_id, question_id=question_id):
         text = f"I removed successfully the question '{question}'."
     else:
         text = f"🤕 Sorry, I couldn't remove the question '{question}'"
@@ -147,11 +147,7 @@ def reorder_questions(event, user) -> Any:
     question_id = int(event['action']['parameters'][0]['value'])
     question = event['action']['parameters'][1]['value']
     order_step = int(event['action']['parameters'][2]['value'])
-    team_id = int(event['action']['parameters'][3]['value'])
-    logger.info(f"Question id: {question_id}")
-    logger.info(f"Question: {question}")
-    logger.info(f"Order step: {order_step}")
-
-    Storage.reorder_questions(team_id=team_id, question_id=question_id, order_step=order_step)
+    if not Storage.reorder_questions(google_id=user.google_id, question_id=question_id, order_step=order_step):
+        return json.jsonify({'text': f"🤕 Sorry, I couldn't reorder the question '{question}'."})
     questions = Storage.get_questions(google_id=user.google_id)
     return json.jsonify(Cards.get_question_reorder_card(questions, order_step + 1))

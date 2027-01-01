@@ -137,13 +137,13 @@ def add_question(connection, google_id: str, question: str) -> bool:
 
 
 @transact
-def remove_question(connection, question_id: int) -> bool:
-    return Database.remove_question(connection, question_id)
+def remove_question(connection, google_id: str, question_id: int) -> bool:
+    return Database.remove_question(connection, google_id, question_id)
 
 
 @transact
-def reorder_questions(connection, team_id: int, question_id: int, order_step: int) -> bool:
-    return Database.reorder_questions(connection, team_id, question_id, order_step)
+def reorder_questions(connection, google_id: str, question_id: int, order_step: int) -> bool:
+    return Database.reorder_questions(connection, google_id, question_id, order_step)
 
 
 @transact

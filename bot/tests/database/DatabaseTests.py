@@ -244,3 +244,46 @@ def test_add_question(database_fixture):
 
     # Check adding an existing question.
     assert not Storage.add_question(google_id='abc', question='How are you?')
+
+
+def test_remove_question(database_fixture):
+    # Add teams.
+    _add_teams()
+    # Add users.
+    _add_users()
+    assert Storage.join_team(google_id='abc', team_name='Backend')
+    assert Storage.join_team(google_id='def', team_name='Frontend')
+    question = Storage.get_questions(google_id='abc')[0]
+
+    # Check users without a team and of another team.
+    assert not Storage.remove_question(google_id='ghi', question_id=question.id_)
+    assert not Storage.remove_question(google_id='def', question_id=question.id_)
+    assert len(Storage.get_questions(google_id='abc')) == 3
+
+    # Remove a question of the own team.
+    assert Storage.remove_question(google_id='abc', question_id=question.id_)
+    assert len(Storage.get_questions(google_id='abc')) == 2
+    assert len(Storage.get_questions(google_id='def')) == 3
+
+
+def test_reorder_questions(database_fixture):
+    # Add teams.
+    _add_teams()
+    # Add users.
+    _add_users()
+    assert Storage.join_team(google_id='abc', team_name='Backend')
+    assert Storage.join_team(google_id='def', team_name='Frontend')
+    questions = Storage.get_questions(google_id='abc')
+    other_questions = Storage.get_questions(google_id='def')
+
+    # Check users without a team and of another team.
+    assert not Storage.reorder_questions(google_id='ghi', question_id=questions[2].id_, order_step=1)
+    assert not Storage.reorder_questions(google_id='def', question_id=questions[2].id_, order_step=1)
+    assert [(q.id_, q.order) for q in Storage.get_questions(google_id='abc')] == [(q.id_, q.order) for q in questions]
+    assert [(q.id_, q.order) for q in Storage.get_questions(google_id='def')] == \
+        [(q.id_, q.order) for q in other_questions]
+
+    # Move the last question of the own team to the front.
+    assert Storage.reorder_questions(google_id='abc', question_id=questions[2].id_, order_step=1)
+    assert [q.id_ for q in Storage.get_questions(google_id='abc')] == \
+        [questions[2].id_, questions[0].id_, questions[1].id_]

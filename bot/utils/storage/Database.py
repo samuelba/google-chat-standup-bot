@@ -219,17 +219,22 @@ def add_question(connection, google_id: str, question: str) -> bool:
         return ret is not None
 
 
-def remove_question(connection, question_id: int) -> bool:
+def remove_question(connection, google_id: str, question_id: int) -> bool:
     with connection.cursor() as cursor:
         sql = "DELETE FROM questions " \
-              "WHERE id = %s " \
+              "WHERE id = %s AND team_id = (SELECT team_id FROM users WHERE google_id = %s) " \
               "RETURNING id"
-        cursor.execute(sql, (question_id,))
+        cursor.execute(sql, (question_id, google_id))
         ret = cursor.fetchone()
         return ret is not None
 
 
-def reorder_questions(connection, team_id: int, question_id: int, order_step: int) -> bool:
+def reorder_questions(connection, google_id: str, question_id: int, order_step: int) -> bool:
+    questions = get_questions(connection, google_id=google_id)
+    team_id = next((question.team_id for question in questions if question.id_ == question_id), None)
+    if team_id is None:
+        return False
+
     with connection.cursor() as cursor:
         sql = "SELECT id " \
               "FROM questions " \

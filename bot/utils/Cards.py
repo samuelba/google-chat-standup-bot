@@ -348,8 +348,7 @@ def get_question_reorder_card(questions: Sequence[Question], order_step: int):
                                     "actionMethodName": "reorder_questions",
                                     "parameters": [{"key": "question_id", "value": question.id_},
                                                    {"key": "question", "value": question.question},
-                                                   {"key": "order_step", "value": order_step},
-                                                   {"key": "team_id", "value": question.team_id}]
+                                                   {"key": "order_step", "value": order_step}]
                                 }
                             }
                         }
