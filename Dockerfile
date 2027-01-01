@@ -14,7 +14,6 @@ ENV PYTHONPATH=/root
 
 COPY bot /root/bot
 COPY entrypoint.sh /root
-COPY credentials /root/credentials
 
 EXPOSE 5000
 STOPSIGNAL SIGINT

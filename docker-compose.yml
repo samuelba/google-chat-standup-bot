@@ -38,6 +38,7 @@ services:
       - postgres-passwd
     volumes:
       - ${LOCAL_DATA_PATH}/logs:/root/logs
+      - ./credentials:/root/credentials:ro
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.standup-bot.entrypoints=web"
