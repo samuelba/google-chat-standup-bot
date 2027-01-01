@@ -1,17 +1,16 @@
-FROM alpine:latest
+FROM python:3.14-alpine
 
-RUN apk add --no-cache bash python3 python3-dev py3-pip gcc musl-dev postgresql-dev tzdata && \
-    pip3 install --no-cache --upgrade setuptools \
-         Flask flask-restful \
-         google-api-python-client \
-         httplib2 \
-         psycopg2 \
-         waitress
+COPY requirements.txt /tmp/requirements.txt
+RUN apk add --no-cache bash libpq tzdata && \
+    apk add --no-cache --virtual .build-deps gcc musl-dev libpq-dev && \
+    pip install --no-cache-dir -r /tmp/requirements.txt && \
+    apk del .build-deps
 
-ENV CRON_CMD /usr/bin/python3 /root/bot/trigger_standup_dialog.py
-ENV TIMESTAMP false
-ENV CRONFILE /etc/crontabs/root
-ENV LOGS_DIR /root/logs
+ENV CRON_CMD="/usr/local/bin/python3 /root/bot/trigger_standup_dialog.py"
+ENV TIMESTAMP=false
+ENV CRONFILE=/etc/crontabs/root
+ENV LOGS_DIR=/root/logs
+ENV PYTHONPATH=/root
 
 COPY bot /root/bot
 COPY entrypoint.sh /root
@@ -21,5 +20,4 @@ EXPOSE 5000
 STOPSIGNAL SIGINT
 
 WORKDIR /root
-ENV PYTHONPATH "${PYTHONPATH}:/root"
 ENTRYPOINT ["/bin/bash", "/root/entrypoint.sh"]

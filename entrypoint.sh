@@ -19,4 +19,4 @@ if [ $? -ne 0 ]; then
   /usr/sbin/crond -L ${LOGS_DIR}/cron.log
 fi
 
-/usr/bin/python3 /root/bot/endpoint.py
+/usr/local/bin/python3 /root/bot/endpoint.py
