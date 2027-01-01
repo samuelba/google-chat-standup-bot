@@ -8,7 +8,7 @@ from bot.utils.Logger import logger, setup_logger
 
 
 if __name__ == '__main__':
-    setup_logger(True, '')
+    setup_logger(False, '')
 
     # Get current time and weekday.
     now = datetime.now()

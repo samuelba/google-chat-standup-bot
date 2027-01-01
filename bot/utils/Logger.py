@@ -8,7 +8,8 @@ def setup_logger(debug: bool, log_file: str):
     # See https://github.com/googleapis/google-api-python-client/issues/299
     logging.getLogger('googleapiclient.discovery_cache').setLevel(logging.ERROR)
 
-    logger.setLevel(logging.DEBUG)
+    logger.setLevel(logging.DEBUG if debug else logging.INFO)
+    logger.propagate = False
 
     # logFormatter = logging.Formatter("%(asctime)s [%(name)s][%(levelname)-5.5s]  %(message)s")
     # fileHandler = logging.FileHandler(log_file, mode='w')

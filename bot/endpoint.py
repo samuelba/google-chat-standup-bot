@@ -32,7 +32,6 @@ def get_user_from_event(event) -> User:
 
 
 def is_authentication_ok() -> bool:
-    app.logger.info(AUDIENCE)
     auth_header = request.headers.get('Authorization')
     auth_token = ''
     if auth_header:
@@ -69,7 +68,6 @@ def on_event():
     is_room = event['space']['type'] == 'ROOM'
     space = event['space']['name']
 
-    app.logger.info(f"The event: {event}")
     if event['type'] == 'ADDED_TO_SPACE':
         return AddedToSpace.handle_event(user, is_room)
 
@@ -94,7 +92,7 @@ def static_dir(path):
 
 
 if __name__ == '__main__':
-    setup_logger(True, '')
+    setup_logger(False, '')
     Storage.update()
     from waitress import serve
     serve(app, host='0.0.0.0', port=5000)
