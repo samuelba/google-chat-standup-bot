@@ -7,10 +7,6 @@ services:
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres-passwd
       POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_DB: ${DB_NAME}
-    ports:
-      - 5432:5432
-#    expose:
-#      - 5432
     secrets:
       - postgres-passwd
     volumes:
