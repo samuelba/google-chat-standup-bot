@@ -372,7 +372,7 @@ def get_users_with_schedule(connection, day: str, time: str) -> Sequence[User]:
               "INNER JOIN schedules AS sch ON u.id = sch.user_id " \
               "           AND sch.day = %s AND sch.enabled AND sch.time <= %s " \
               "LEFT JOIN standups AS st ON st.user_id = u.id AND st.added::date = NOW()::date " \
-              "WHERE u.active " \
+              "WHERE u.active AND u.team_id IS NOT NULL " \
               "ORDER BY u.google_id, st.added DESC"
         cursor.execute(sql, (day, time))
         ret = cursor.fetchall()

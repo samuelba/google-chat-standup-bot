@@ -199,3 +199,26 @@ def test_get_team_of_user(database_fixture):
     assert team is None
     team = Storage.get_team_of_user(google_id='abc')
     assert team.name == 'Backend'
+
+
+def test_get_users_with_schedule(database_fixture):
+    # Add teams.
+    _add_teams()
+    # Add users.
+    _add_users()
+
+    # Test users without a team.
+    assert len(Storage.get_users_with_schedule(day='Monday', time='09:00:00')) == 0
+
+    # Join team.
+    assert Storage.join_team(google_id='abc', team_name='Backend')
+
+    # Check the schedule.
+    assert len(Storage.get_users_with_schedule(day='Monday', time='08:59:59')) == 0
+    assert len(Storage.get_users_with_schedule(day='Sunday', time='09:00:00')) == 0
+    users = Storage.get_users_with_schedule(day='Monday', time='09:00:00')
+    assert [user.google_id for user in users] == ['abc']
+
+    # Check that users with a started standup are not triggered again.
+    assert Storage.reset_standup(google_id='abc')
+    assert len(Storage.get_users_with_schedule(day='Monday', time='09:10:00')) == 0
